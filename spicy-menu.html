@@ -1,115 +1,204 @@
-<!DOCTYPE html>
-
-<html>
+<html lang="en">
 <head>
-    <title>Spicy Kitchen Menu</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOODHUB - Biryani Menu</title>
 
-```
 <style>
-    body {
-        margin: 0;
-        font-family: Arial, sans-serif;
-        background-color: #f5f5f5;
-    }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    .header {
-        background-color: #ff5722;
-        color: white;
-        padding: 20px;
-        text-align: center;
-    }
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    color: white;
+    background:
+        linear-gradient(rgba(5, 20, 15, 0.88), rgba(5, 20, 15, 0.92)),
+        url("https://images.unsplash.com/photo-1563379091339-03246963d51a?w=1600");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
 
-    .header h1 {
-        margin: 0;
-    }
+header {
+    padding: 25px 15px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.55);
+    border-bottom: 2px solid #d6ad60;
+}
 
-    .container {
-        padding: 40px;
-        text-align: center;
-    }
+header h1 {
+    color: #e9c46a;
+    font-size: 34px;
+    letter-spacing: 3px;
+}
 
-    .food {
-        background-color: white;
-        width: 320px;
-        margin: 20px auto;
-        padding: 20px;
-        border-radius: 10px;
-        box-shadow: 0 2px 8px #ccc;
-    }
+header p {
+    margin-top: 8px;
+    color: #eeeeee;
+}
 
-    .food h2 {
-        color: #ff5722;
-    }
+.back {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 22px;
+    color: #111;
+    background: #e9c46a;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+}
 
-    .price {
-        font-size: 20px;
-        font-weight: bold;
-        color: #333;
-    }
+h2 {
+    text-align: center;
+    color: #e9c46a;
+    margin: 35px 0 22px;
+    font-size: 27px;
+}
 
-    button {
-        background-color: #ff5722;
-        color: white;
-        border: none;
-        padding: 10px 20px;
-        border-radius: 6px;
-        cursor: pointer;
-    }
+.food-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 10px 20px;
+}
 
-    button:hover {
-        background-color: #e64a19;
-    }
+.food {
+    width: 270px;
+    padding: 15px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(233, 196, 106, 0.5);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    transition: 0.3s;
+}
 
-    .back {
-        margin-top: 30px;
-    }
+.food:hover {
+    transform: translateY(-8px);
+    border-color: #e9c46a;
+    box-shadow: 0 12px 30px rgba(233,196,106,0.2);
+}
+
+.food img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 13px;
+}
+
+.food h3 {
+    margin: 15px 0 8px;
+    color: #ffffff;
+}
+
+.price {
+    color: #e9c46a;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.food button {
+    padding: 11px 24px;
+    background: #e9c46a;
+    color: #111;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.food button:hover {
+    background: #ffffff;
+    transform: scale(1.05);
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    color: #e9c46a;
+    background: rgba(0,0,0,0.5);
+}
 </style>
-```
-
 </head>
 
 <body>
 
-```
-<div class="header">
-    <h1>RUPENDRA Food Delivery App</h1>
-</div>
+<header>
+    <h1>FOODHUB</h1>
+    <p>Delicious Biryani Menu</p>
+    <a href="restaurants.html" class="back">← Back to Restaurants</a>
+</header>
 
-<div class="container">
+<h2>🍗 Chicken Biryani</h2>
 
-    <h2>Spicy Kitchen Menu</h2>
+<div class="food-list">
 
-    <!-- Chicken Biryani -->
     <div class="food">
-        <h2>Chicken Biryani</h2>
-        <p>Delicious Chicken Biryani</p>
-        <p class="price">Rs. 250</p>
-
-        <button onclick="window.location.href='order.html?foodId=1'">
-            Order Now
-        </button>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0eySvXrQtM01armDrsHYQOo0gWHcqz6zVyHXPdT8Tig&s=10">
+        <h3>Chicken Dum Biryani</h3>
+        <p class="price">₹280</p>
+        <button onclick="orderFood('chicken','Chicken Dum Biryani',280,1)">Order Now</button>
     </div>
 
-    <!-- Paneer Biryani -->
     <div class="food">
-        <h2>Paneer Biryani</h2>
-        <p>Special Paneer Biryani</p>
-        <p class="price">Rs. 220</p>
-
-        <button onclick="window.location.href='order.html?foodId=2'">
-            Order Now
-        </button>
-    </div>
-
-    <!-- Back Button -->
-    <div class="back">
-        <button onclick="window.location.href='restaurants.html'">
-            Back to Restaurants
-        </button>
+        <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600" alt="Chicken Biryani">
+        <h3>Chicken Biryani</h3>
+        <p class="price">₹250</p>
+        <button onclick="orderFood('chicken','Chicken Biryani',250,1)">Order Now</button>
     </div>
 
 </div>
 
+<h2>🥗 Veg Biryani</h2>
+
+<div class="food-list">
+
+    <div class="food">
+        <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=600" alt="Paneer Biryani">
+        <h3>Paneer Biryani</h3>
+        <p class="price">₹220</p>
+        <button onclick="orderFood('veg','Paneer Biryani',220,2)">Order Now</button>
+    </div>
+
+    <div class="food">
+        <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600" alt="Mushroom Biryani">
+        <h3>Mushroom Biryani</h3>
+        <p class="price">₹200</p>
+        <button onclick="orderFood('veg','Mushroom Biryani',200,2)">Order Now</button>
+    </div>
+
+    <div class="food">
+      <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600" alt="Brinjal Biryani">
+        <h3>Brinjal Biryani</h3>
+        <p class="price">₹180</p>
+        <button onclick="orderFood('veg','Brinjal Biryani',180,2)">Order Now</button>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 FOODHUB | Fresh Food, Happy Moments</p>
+</footer>
+
+<script>
+function orderFood(type, name, price, foodId) {
+    window.location.href =
+        "order.html?foodId=" + foodId +
+        "&foodType=" + encodeURIComponent(type) +
+        "&itemName=" + encodeURIComponent(name) +
+        "&price=" + price;
+}
+</script>
 
 </body>
 </html>
