@@ -1,106 +1,208 @@
-<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Food Hub Menu</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOODHUB - Pizza & Burger Menu</title>
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f5f5f5;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .header {
-            background-color: #ff5722;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+    min-height: 100vh;
+    background:
+      linear-gradient(rgba(5,20,15,0.88),rgba(5,20,15,0.92)),
+      url("https://images.unsplash.com/photo-1579751626657-72bc17010498?w=1600");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
 
-        .header h1 {
-            margin: 0;
-        }
+header {
+    text-align: center;
+    padding: 25px;
+    background: rgba(0,0,0,0.6);
+    border-bottom: 2px solid #e9c46a;
+}
 
-        .container {
-            padding: 40px;
-            text-align: center;
-        }
+header h1 {
+    color: #e9c46a;
+    font-size: 34px;
+    letter-spacing: 3px;
+}
 
-        .food {
-            background-color: white;
-            width: 320px;
-            margin: 20px auto;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px #ccc;
-        }
+header p {
+    margin-top: 8px;
+}
 
-        .food h2 {
-            color: #ff5722;
-        }
+.back {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 22px;
+    background: #e9c46a;
+    color: #111;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+}
 
-        .price {
-            font-size: 20px;
-            font-weight: bold;
-            color: #333;
-        }
+h2 {
+    text-align: center;
+    color: #e9c46a;
+    margin: 35px 0 22px;
+    font-size: 27px;
+    scroll-margin-top: 15px;
+}
 
-        button {
-            background-color: #ff5722;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
+.food-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 10px 20px;
+}
 
-        button:hover {
-            background-color: #e64a19;
-        }
+.food {
+    width: 270px;
+    padding: 15px;
+    text-align: center;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(233,196,106,0.5);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    transition: 0.3s;
+}
 
-        .back {
-            margin-top: 30px;
-        }
-    </style>
+.food:hover {
+    transform: translateY(-8px);
+    border-color: #e9c46a;
+}
+
+.food img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 13px;
+}
+
+.food h3 {
+    margin: 15px 0 8px;
+}
+
+.price {
+    color: #e9c46a;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.food button {
+    padding: 11px 24px;
+    background: #e9c46a;
+    color: #111;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.food button:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    color: #e9c46a;
+    background: rgba(0,0,0,0.5);
+}
+</style>
 </head>
 
 <body>
 
-    <div class="header">
-        <h1>RUPENDRA Food Delivery App</h1>
+<header>
+    <h1>FOODHUB</h1>
+    <p>Veg Biriyani</p>
+    <a href="restaurants.html" class="back">← Back to Restaurants</a>
+</header>
+
+<h2 id="pizza">🍕 Veg Pizza</h2>
+
+<div class="food-list">
+
+    <div class="food">
+        <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=600" alt="Corn Pizza">
+        <h3>Corn Pizza</h3>
+        <p class="price">₹220</p>
+        <button onclick="orderFood('pizza','Corn Pizza',220,3)">Order Now</button>
     </div>
 
-    <div class="container">
-
-        <h2>Food Hub Menu</h2>
-
-        <div class="food">
-            <h2>Veg Pizza</h2>
-            <p>Delicious Veg Pizza</p>
-            <p class="price">Rs. 200</p>
-
-            <button onclick="window.location.href='order.html?foodId=3'">
-                Order Now
-            </button>
-        </div>
-
-        <div class="food">
-            <h2>Burger</h2>
-            <p>Fresh and Tasty Burger</p>
-            <p class="price">Rs. 150</p>
-
-            <button onclick="window.location.href='order.html?foodId=4'">
-                Order Now
-            </button>
-        </div>
-
-        <div class="back">
-            <button onclick="window.location.href='restaurants.html'">
-                Back to Restaurants
-            </button>
-        </div>
-
+    <div class="food">
+        <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600" alt="Mushroom Pizza">
+        <h3>Mushroom Pizza</h3>
+        <p class="price">₹240</p>
+        <button onclick="orderFood('pizza','Mushroom Pizza',240,3)">Order Now</button>
     </div>
+
+    <div class="food">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="Normal Pizza">
+        <h3>Normal Pizza</h3>
+        <p class="price">₹200</p>
+        <button onclick="orderFood('pizza','Normal Pizza',200,3)">Order Now</button>
+    </div>
+
+</div>
+
+<h2 id="burger">🍔 Burger</h2>
+
+<div class="food-list">
+
+    <div class="food">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="Hamburger">
+        <h3>Hamburger</h3>
+        <p class="price">₹120</p>
+        <button onclick="orderFood('burger','Hamburger',120,4)">Order Now</button>
+    </div>
+
+    <div class="food">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3Ljxcf3-OrdjIn8KINylw8wsOJ9YWBwJWHrlWCrv1qg&s=10">
+        <h3>Cheese Burger</h3>
+        <p class="price">₹150</p>
+        <button onclick="orderFood('burger','Cheese Burger',150,4)">Order Now</button>
+    </div>
+
+    <div class="food">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=600" alt="Chicken Burger">
+        <h3>Chicken Burger</h3>
+        <p class="price">₹180</p>
+        <button onclick="orderFood('burger','Chicken Burger',180,4)">Order Now</button>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 FOODHUB | Fresh Food, Happy Moments
+</footer>
+
+<script>
+function orderFood(type, name, price, foodId) {
+    window.location.href =
+        "order.html?foodId=" + foodId +
+        "&foodType=" + encodeURIComponent(type) +
+        "&itemName=" + encodeURIComponent(name) +
+        "&price=" + price;
+}
+</script>
 
 </body>
 </html>
