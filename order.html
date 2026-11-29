@@ -1,183 +1,308 @@
-<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Place Order</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOODHUB - Order Details</title>
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f5f5f5;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .header {
-            background-color: #ff5722;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+    min-height: 100vh;
+    padding: 25px 12px;
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.65)),
+    url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvT6WcraK3xhJfr5iu4jAn3-Y7g4xD63mFquTLZAwreQ&s=10");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
 
-        .container {
-            width: 400px;
-            max-width: 85%;
-            margin: 40px auto;
-            background-color: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px #ccc;
-        }
+h1 {
+    text-align: center;
+    color: #ffca28;
+    margin-bottom: 15px;
+}
 
-        h2 {
-            text-align: center;
-            color: #ff5722;
-        }
+.back-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 15px 0 20px;
+}
 
-        label {
-            display: block;
-            margin-top: 15px;
-            font-weight: bold;
-        }
+.back-buttons a {
+    text-decoration: none;
+    background: #ff5722;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+}
 
-        input {
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
+.container {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 15px;
+    background: rgba(255,255,255,.16);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.3);
+}
 
-        button {
-            width: 100%;
-            padding: 12px;
-            margin-top: 20px;
-            border: none;
-            border-radius: 6px;
-            background-color: #ff5722;
-            color: white;
-            font-size: 16px;
-            cursor: pointer;
-        }
+h2 {
+    text-align: center;
+    color: #ffca28;
+    margin-bottom: 20px;
+}
 
-        .back {
-            background-color: #555;
-        }
-    </style>
+label {
+    display: block;
+    margin: 13px 0 7px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    color: #222;
+    background: white;
+}
+
+textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+.price-box {
+    margin-top: 18px;
+    padding: 15px;
+    background: rgba(0,0,0,.35);
+    border-radius: 10px;
+    line-height: 2;
+}
+
+.price-box strong {
+    color: #ffeb3b;
+}
+
+.total {
+    font-size: 21px;
+    color: #ffeb3b;
+    font-weight: bold;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background: #ff5722;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e64a19;
+}
+</style>
 </head>
 
 <body>
 
-    <div class="header">
-        <h1>RUPENDRA Food Delivery App</h1>
-    </div>
+<h1>FOODHUB</h1>
 
-    <div class="container">
+<div class="back-buttons">
+    <a href="restaurants.html">← Back to Restaurants</a>
+    <a href="index.html">⌂ Back to Home</a>
+</div>
 
-        <h2>Place Your Order</h2>
+<div class="container">
+<h2>Place Your Order</h2>
 
-        <label>Food Name</label>
-        <input type="text" id="foodName" readonly>
+<form id="orderForm">
 
-        <label>Price (Rs.)</label>
-        <input type="text" id="price" readonly>
+<label>Food Type</label>
+<select id="foodType" required>
+    <option value="1">Chicken Biryani</option>
+    <option value="2">Veg Biryani</option>
+    <option value="3">Veg Pizza</option>
+    <option value="4">Burger</option>
+</select>
 
-        <label>Quantity</label>
-        <input type="number" id="quantity"
-               value="1" min="1" oninput="updateTotal()">
+<label>Food Name</label>
+<select id="foodName" required></select>
 
-        <label>Total Price (Rs.)</label>
-        <input type="text" id="total" readonly>
+<label>Price (₹)</label>
+<input type="number" id="price" readonly>
 
-        <label>Customer Name</label>
-        <input type="text" id="customerName"
-               placeholder="Enter your name">
+<label>Quantity</label>
+<input type="number" id="quantity" min="1" value="1" required>
 
-        <label>Delivery Address</label>
-        <input type="text" id="address"
-               placeholder="Enter delivery address">
+<div class="price-box">
+    <p>Food Type: <strong id="detailType"></strong></p>
+    <p>Food Name: <strong id="detailName"></strong></p>
+    <p>Price: ₹<strong id="detailPrice"></strong></p>
+    <p>Quantity: <strong id="detailQuantity">1</strong></p>
+    <p class="total">Total: ₹<span id="total"></span></p>
+</div>
 
-        <button onclick="placeOrder()">Place Order</button>
+<label>Customer Name</label>
+<input type="text" id="customerName" required placeholder="Enter your name">
 
-        <button class="back"
-                onclick="window.location.href='food.html'">
-            Back to Menu
-        </button>
+<label>Mobile Number</label>
+<input type="tel" id="mobile" pattern="[0-9]{10}" maxlength="10" required placeholder="Enter mobile number">
 
-    </div>
+<label>Delivery Address</label>
+<textarea id="address" required placeholder="Enter your address"></textarea>
 
-    <script>
-        let foods = {
-            "1": { name: "Chicken Biryani", price: 250 },
-            "2": { name: "Veg Biryani", price: 220 },
-            "3": { name: "Veg Pizza", price: 200 },
-            "4": { name: "Burger", price: 150 }
-        };
+<button type="submit">Place Order</button>
+</form>
+</div>
 
-        let params = new URLSearchParams(window.location.search);
-        let foodId = params.get("foodId");
-        let food = foods[foodId];
+<script>
+const categories = {
+    1: {
+        name: "Chicken Biryani",
+        foods: [
+            {name: "Chicken Dum Biryani", price: 280},
+            {name: "Chicken Biryani", price: 250}
+        ]
+    },
+    2: {
+        name: "Veg Biryani",
+        foods: [
+            {name: "Paneer Biryani", price: 220},
+            {name: "Mushroom Biryani", price: 200},
+            {name: "Brinjal Biryani", price: 180}
+        ]
+    },
+    3: {
+        name: "Veg Pizza",
+        foods: [
+            {name: "Corn Pizza", price: 220},
+            {name: "Mushroom Pizza", price: 240},
+            {name: "Normal Pizza", price: 200}
+        ]
+    },
+    4: {
+        name: "Burger",
+        foods: [
+            {name: "Hamburger", price: 120},
+            {name: "Cheese Burger", price: 150},
+            {name: "Chicken Burger", price: 180}
+        ]
+    }
+};
 
-        if (food) {
-            document.getElementById("foodName").value = food.name;
-            document.getElementById("price").value = food.price;
-        } else {
-            document.getElementById("foodName").value =
-                "Food not selected";
-            document.getElementById("price").value = 0;
-        }
+const foodType = document.getElementById("foodType");
+const foodName = document.getElementById("foodName");
+const price = document.getElementById("price");
+const quantity = document.getElementById("quantity");
 
-        updateTotal();
+function updateDetails() {
+    const category = categories[foodType.value];
+    const selectedFood = category.foods.find(
+        item => item.name === foodName.value
+    );
 
-        function updateTotal() {
-            let price = Number(
-                document.getElementById("price").value
-            );
+    if (!selectedFood) return;
 
-            let quantity = Number(
-                document.getElementById("quantity").value
-            );
+    price.value = selectedFood.price;
 
-            document.getElementById("total").value =
-                quantity >= 1 && Number.isInteger(quantity)
-                ? price * quantity
-                : "Invalid quantity";
-        }
+    document.getElementById("detailType").textContent = category.name;
+    document.getElementById("detailName").textContent = selectedFood.name;
+    document.getElementById("detailPrice").textContent = selectedFood.price;
+    document.getElementById("detailQuantity").textContent = quantity.value;
 
-        function placeOrder() {
-            let customerName =
-                document.getElementById("customerName").value.trim();
+    document.getElementById("total").textContent =
+        selectedFood.price * Number(quantity.value);
+}
+function loadFoodItems(preferredName) {
+    const category = categories[foodType.value];
 
-            let address =
-                document.getElementById("address").value.trim();
+    foodName.innerHTML = "";
 
-            let quantity =
-                Number(document.getElementById("quantity").value);
+    category.foods.forEach(function(item) {
+        const option = document.createElement("option");
+        option.value = item.name;
+        option.textContent = item.name;
+        foodName.appendChild(option);
+    });
 
-            if (!food) {
-                alert("Please select a food item from the menu.");
-                return;
-            }
+    if (preferredName &&
+        category.foods.some(item => item.name === preferredName)) {
+        foodName.value = preferredName;
+    }
 
-            if (customerName === "" || address === "") {
-                alert("Please enter your name and delivery address.");
-                return;
-            }
+    updateDetails();
+}
 
-            if (!Number.isInteger(quantity) || quantity < 1) {
-                alert("Please enter a valid quantity.");
-                return;
-            }
+foodType.addEventListener("change", function() {
+    loadFoodItems("");
+});
 
-            alert(
-                "Order Placed Successfully!\n" +
-                "Food: " + food.name + "\n" +
-                "Price: Rs. " + food.price + "\n" +
-                "Quantity: " + quantity + "\n" +
-                "Total: Rs. " + (food.price * quantity)
-            );
-        }
-    </script>
+foodName.addEventListener("change", updateDetails);
+
+quantity.addEventListener("input", function() {
+    if (Number(quantity.value) < 1) {
+        quantity.value = 1;
+    }
+    updateDetails();
+});
+
+const params = new URLSearchParams(window.location.search);
+const foodId = params.get("foodId");
+const itemName = params.get("itemName");
+
+if (foodId && categories[foodId]) {
+    foodType.value = foodId;
+}
+
+loadFoodItems(itemName);
+
+document.getElementById("orderForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    updateDetails();
+
+    const category = categories[foodType.value];
+    const item = category.foods.find(
+        food => food.name === foodName.value
+    );
+
+    if (!item) return;
+
+    const qty = Number(quantity.value);
+    const totalPrice = item.price * qty;
+
+    alert(
+        "FOODHUB ORDER DETAILS\n\n" +
+        "Food Type: " + category.name + "\n" +
+        "Food Name: " + item.name + "\n" +
+        "Price: ₹" + item.price + "\n" +
+        "Quantity: " + qty + "\n" +
+        "Total: ₹" + totalPrice + "\n\n" +
+        "Customer: " + document.getElementById("customerName").value +
+        "\nMobile: " + document.getElementById("mobile").value +
+        "\nAddress: " + document.getElementById("address").value
+    );
+});
+</script>
 
 </body>
 </html>
