@@ -1,75 +1,423 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Rupendra Food Delivery App</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f5f5f5;
-            text-align: center;
-        }
+<title>FOODHUB - Delicious Food Delivered</title>
 
-        .header {
-            background-color: #ff5722;
-            color: white;
-            padding: 20px;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .restaurant {
-            background-color: white;
-            width: 300px;
-            margin: 25px auto;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px #ccc;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: #101010;
+    color: white;
+}
 
-        .restaurant h2 {
-            color: #ff5722;
-        }
 
-        button {
-            background-color: #ff5722;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
+header {
+    background: #181818;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333;
+}
 
-        button:hover {
-            background-color: #e64a19;
-        }
-    </style>
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: #ff8500;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #ff8500;
+}
+
+.order-btn {
+    background: #ff8500;
+    color: black;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 500px;
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg, #101010 35%, rgba(16,16,16,.65)),
+    url("https://images.unsplash.com/photo-1565299624946-b28f40a0ae38")
+    center/cover no-repeat;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #ff8500;
+}
+
+.hero p {
+    color: #ddd;
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.hero button {
+    padding: 15px 30px;
+    background: #ff8500;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* FEATURES */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 45px 7%;
+}
+
+.feature {
+    background: #202020;
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    border: 1px solid #333;
+}
+
+.feature h3 {
+    color: #ff8500;
+    margin: 12px 0;
+}
+
+.feature p {
+    color: #bbb;
+}
+
+/* MENU */
+
+.menu {
+    padding: 55px 7%;
+    text-align: center;
+}
+
+.menu h2 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.menu h2 span {
+    color: #ff8500;
+}
+
+.menu > p {
+    color: #aaa;
+    margin-bottom: 35px;
+}
+
+.food-items {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.food-card {
+    background: #202020;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #333;
+    transition: .3s;
+}
+
+.food-card:hover {
+    transform: translateY(-7px);
+    border-color: #ff8500;
+}
+
+.food-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.food-info {
+    padding: 20px;
+}
+
+.food-info h3 {
+    margin-bottom: 12px;
+}
+
+.price {
+    color: #ff8500;
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.food-info button {
+    background: #ff8500;
+    color: black;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* RESTAURANT */
+
+.restaurant-section {
+    text-align: center;
+    padding: 45px 20px 65px;
+}
+
+.restaurant-section h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.restaurant-section h2 span {
+    color: #ff8500;
+}
+
+.restaurant-section button {
+    padding: 14px 30px;
+    background: #ff8500;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+    background: #181818;
+    padding: 30px;
+    text-align: center;
+    color: #aaa;
+    border-top: 1px solid #333;
+}
+
+footer span {
+    color: #ff8500;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+    .food-items {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+}
+
+@media(max-width: 550px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .food-items {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 400px;
+        padding: 50px 7%;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+}
+</style>
 </head>
 
 <body>
+<header>
+    <div class="logo">FOODHUB</div>
 
-    <div class="header">
-        <h1>RUPENDRA Food Delivery App</h1>
-        <p>Choose Your Restaurant</p>
-    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="restaurants.html">Restaurants</a>
+        <a href="reviews.html">Review&Rating</a>
+    </nav>
 
-    <div class="restaurant">
-        <h2>Spicy Kitchen</h2>
-        <p>Indian - Biryani - Fast Food</p>
+    <button class="order-btn"
+    onclick="window.location.href='restaurants.html'">
+        Order Now
+    </button>
+</header>
+<section class="hero">
+    <div class="hero-content">
 
-        <button onclick="window.location.href='spicy-menu.html'">
-            View Menu
+        <h1>
+            Delicious Food,<br>
+            <span>Delivered Fast!</span>
+        </h1>
+
+        <p>
+            Enjoy your favourite food with FOODHUB.
+            Fresh taste, delicious meals and easy ordering.
+        </p>
+
+        <button class="order-btn"
+        onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+            Explore Menu
         </button>
+
+    </div>
+</section>
+
+<section class="features">
+
+    <div class="feature">
+        <div style="font-size:35px">🚀</div>
+        <h3>Fast Delivery</h3>
+        <p>Enjoy convenient food ordering.</p>
     </div>
 
-    <div class="restaurant">
-        <h2>Food Hub</h2>
-        <p>Pizza - Burger - Fast Food</p>
-
-        <button onclick="window.location.href='food.html'">
-            View Menu
-        </button>
+    <div class="feature">
+        <div style="font-size:35px">🍽️</div>
+        <h3>Quality Food</h3>
+        <p>Explore delicious food choices.</p>
     </div>
+
+    <div class="feature">
+        <div style="font-size:35px">💳</div>
+        <h3>Easy Ordering</h3>
+        <p>Simple and convenient ordering.</p>
+    </div>
+
+</section>
+
+<section class="menu" id="menu">
+
+    <h2>Our <span>Popular Menu</span></h2>
+
+    <p>Choose your favourite food</p>
+
+    <div class="food-items">
+
+        <div class="food-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_xdwDiyunubShh_Yda8yJ2amfzPBx0DcjZlucutR0NA&s=10"
+            alt="Chicken Biryani">
+
+            <div class="food-info">
+                <h3>Chicken Biryani</h3>
+                <div class="price">₹250</div>
+                <button onclick="window.location.href='spicy-menu.html'">
+                    Order Now
+                </button>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0"
+            alt="Veg Biryani">
+
+            <div class="food-info">
+                <h3>Veg Biryani</h3>
+                <div class="price">₹180</div>
+                <button onclick="window.location.href='spicy-menu.html'">
+                    Order Now
+                </button>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498"
+            alt="Veg Pizza">
+
+            <div class="food-info">
+                <h3>Veg Pizza</h3>
+                <div class="price">₹200</div>
+                <button onclick="window.location.href='food.html'">
+                    Order Now
+                </button>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd"
+            alt="Burger">
+
+            <div class="food-info">
+                <h3>Burger</h3>
+                <div class="price">₹150</div>
+                <button onclick="window.location.href='food.html'">
+                    Order Now
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="restaurant-section">
+
+    <h2>Explore Our <span>Restaurants</span></h2>
+
+    <button onclick="window.location.href='restaurants.html'">
+        View Restaurants
+    </button>
+
+</section>
+
+<footer>
+    <h2><span>FOODHUB.</span></h2>
+    <p>Delicious Food Delivered With Love.</p>
+    <p>© 2026 FOODHUB. All Rights Reserved.</p>
+</footer>
 
 </body>
 </html>
