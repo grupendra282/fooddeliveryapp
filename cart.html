@@ -19,7 +19,18 @@
 <div id="done" class="card" style="display:none"></div>
 </main>
 <script src="cart.js"></script>
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp, onSnapshot, query, orderBy, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app = initializeApp({
+  apiKey: "AIzaSyBeqTNSEAczlCYlwfkLrgnuuuIx62oVEV4",
+  authDomain: "foodhub-8f5c4.firebaseapp.com",
+  projectId: "foodhub-8f5c4",
+  storageBucket: "foodhub-8f5c4.firebasestorage.app",
+  messagingSenderId: "582858984190",
+  appId: "1:582858984190:web:a2dc14a8c601ef509cf3af"
+});
+const db = getFirestore(app);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(){
   const c=FH.getCart(),box=document.getElementById('items');
@@ -34,18 +45,23 @@ document.getElementById('items').onclick=e=>{
   if(d!==undefined){c[d].qty--;if(c[d].qty<=0)c.splice(d,1);}
   FH.saveCart(c);FH.badge();render();
 };
-document.getElementById('place').onclick=()=>{
-  const n=document.getElementById('n').value.trim(),p=document.getElementById('p').value.trim(),a=document.getElementById('a').value.trim(),err=document.getElementById('err');
+document.getElementById('place').onclick=async()=>{
+  const n=document.getElementById('n').value.trim(),p=document.getElementById('p').value.trim(),a=document.getElementById('a').value.trim(),err=document.getElementById('err'),btn=document.getElementById('place');
+  err.textContent='';
   if(!n||!a){err.textContent='Please enter your name and address.';return;}
   if(!/^[0-9]{10}$/.test(p)){err.textContent='Please enter a 10-digit phone number.';return;}
   const c=FH.getCart();if(!c.length)return;
-  const order={id:'FH'+Date.now().toString().slice(-6),name:n,phone:p,address:a,items:c,total:c.reduce((s,i)=>s+i.price*i.qty,0),time:new Date().toLocaleString()};
-  let o=[];try{o=JSON.parse(localStorage.getItem('foodhub_orders'))||[]}catch(e){}
-  o.unshift(order);try{localStorage.setItem('foodhub_orders',JSON.stringify(o))}catch(e){}
+  const order={orderId:'FH'+Date.now().toString().slice(-6),name:n,phone:p,address:a,items:c,total:c.reduce((s,i)=>s+i.price*i.qty,0),time:new Date().toLocaleString(),createdAt:serverTimestamp()};
+  btn.disabled=true;btn.textContent='Placing order...';
+  try{
+    await addDoc(collection(db,'orders'),order);
+  }catch(e){
+    err.textContent='Could not place the order. Please try again.';btn.disabled=false;btn.textContent='Place Order';return;
+  }
   FH.saveCart([]);FH.badge();
   document.getElementById('items').innerHTML='';document.getElementById('checkout').style.display='none';
   const d=document.getElementById('done');d.style.display='block';
-  d.innerHTML='<h2 style="color:#ff8500">Order placed!</h2><p style="margin-top:8px">Order ID: <strong>'+order.id+'</strong></p><p class="muted" style="margin-top:6px">Total ₹'+order.total+'. The restaurant has received your order.</p><p style="margin-top:14px"><a href="index.html" style="color:#ff8500">Back to home</a></p>';
+  d.innerHTML='<h2 style="color:#ff8500">Order placed!</h2><p style="margin-top:8px">Order ID: <strong>'+esc(order.orderId)+'</strong></p><p class="muted" style="margin-top:6px">Total ₹'+order.total+'. The restaurant has received your order.</p><p style="margin-top:14px"><a href="index.html" style="color:#ff8500">Back to home</a></p>';
 };
 render();
 </script></body></html>
