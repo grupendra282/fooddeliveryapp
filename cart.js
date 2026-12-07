@@ -10,15 +10,30 @@ window.FH={
 };
 document.addEventListener('DOMContentLoaded',()=>{
   const nav=document.querySelector('nav');
-  if(nav&&!nav.querySelector('.fh-cart-link')){const a=document.createElement('a');a.href='cart.html';a.className='fh-cart-link';nav.appendChild(a);}
-  document.querySelectorAll('.food-card').forEach(card=>{
-    const info=card.querySelector('.food-info');if(!info)return;
-    const name=info.querySelector('h3').textContent.trim();
-    const price=parseInt(info.querySelector('.price').textContent.replace(/[^0-9]/g,''),10);
+  const a=document.createElement('a');a.href='cart.html';a.className='fh-cart-link';
+  if(nav){
+    if(!nav.querySelector('.fh-cart-link'))nav.appendChild(a);
+  }else{
+    a.style.cssText='position:fixed;right:16px;bottom:16px;background:#ff8500;color:#000;font:bold 16px Arial,sans-serif;padding:12px 18px;border-radius:24px;text-decoration:none;z-index:999';
+    document.body.appendChild(a);
+  }
+  document.querySelectorAll('button').forEach(btn=>{
+    if(btn.textContent.trim().toLowerCase()!=='order now'||btn.closest('header')||btn.dataset.fhDone)return;
+    let card=btn.parentElement;
+    while(card&&card!==document.body){
+      if(card.querySelector('h1,h2,h3,h4,h5')&&/₹\s*[0-9]+/.test(card.textContent))break;
+      card=card.parentElement;
+    }
+    if(!card||card===document.body)return;
+    const h=card.querySelector('h3,h4,h5')||card.querySelector('h2');
+    const m=/₹\s*([0-9]+)/.exec(card.textContent);
+    if(!h||!m)return;
+    const name=h.textContent.replace(/\s+/g,' ').trim(),price=parseInt(m[1],10);
+    btn.dataset.fhDone='1';
     const b=document.createElement('button');
-    b.textContent='Add to Cart';b.style.display='block';b.style.margin='10px auto 0';
+    b.className=btn.className;b.textContent='Add to Cart';b.style.display='block';b.style.margin='10px auto 0';
     b.onclick=()=>{FH.add(name,price);b.textContent='Added';setTimeout(()=>b.textContent='Add to Cart',1200);};
-    info.appendChild(b);
+    btn.insertAdjacentElement('afterend',b);
   });
   FH.badge();
 });
