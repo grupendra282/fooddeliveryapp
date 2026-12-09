@@ -1,8 +1,21 @@
-const CACHE='foodhub-v1';
-const FILES=['index.html','restaurants.html','reviews.html','manifest.webmanifest','icon-192.png','icon-512.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting();});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim();});
+const CACHE='foodhub-v2';
+const FILES=['index.html','restaurants.html','reviews.html','cart.html','owner.html','spicy-menu.html','food.html','cart.js','manifest.webmanifest'];
+self.addEventListener('install',e=>{
+  e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(FILES.map(f=>c.add(f)))));
+  self.skipWaiting();
+});
+self.addEventListener('activate',e=>{
+  e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))));
+  self.clients.claim();
+});
 self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET')return;
-  e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c));return r;}).catch(()=>caches.match(e.request)));
+  const r=e.request;
+  if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+  e.respondWith(
+    fetch(r,{cache:'no-cache'}).then(res=>{
+      const copy=res.clone();
+      caches.open(CACHE).then(c=>c.put(r,copy));
+      return res;
+    }).catch(()=>caches.match(r))
+  );
 });
