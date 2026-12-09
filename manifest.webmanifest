@@ -5,17 +5,17 @@
   "start_url": "/fooddeliveryapp/index.html",
   "scope": "/fooddeliveryapp/",
   "display": "standalone",
-  "background_color": "#FFF8F1",
-  "theme_color": "#C2410C",
+  "background_color": "#101010",
+  "theme_color": "#FF8500",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "foodhub-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "icon-512.png",
+      "src": "foodhub-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
