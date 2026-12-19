@@ -35,6 +35,25 @@ document.addEventListener('DOMContentLoaded',()=>{
     b.onclick=()=>{FH.add(name,price);b.textContent='Added';setTimeout(()=>b.textContent='Add to Cart',1200);};
     btn.insertAdjacentElement('afterend',b);
   });
+  const hero=document.querySelector('.hero');
+  if(hero&&!document.getElementById('fh-offer')){
+    const box=document.createElement('section');box.id='fh-offer';
+    box.style.cssText='padding:20px 7%;background:#2a1a05;border-top:1px solid #ff8500;border-bottom:1px solid #ff8500;text-align:center;font-family:Arial,sans-serif';
+    box.innerHTML='<div style="font-size:24px;font-weight:bold;color:#ff8500">30% OFF Coupon</div><div style="color:#ddd;margin-top:6px">On orders of ₹1000 or more. Only for the first 2 customers! Enter the code in your Cart.</div><div id="fh-codes" style="margin-top:12px"></div>';
+    hero.insertAdjacentElement('afterend',box);
+    const CODES=['FOOD30A','FOOD30B'];
+    const draw=used=>{document.getElementById('fh-codes').innerHTML=CODES.map(c=>{const u=used[c];return '<span style="display:inline-block;margin:4px 6px;padding:10px 18px;border-radius:20px;font-weight:bold;letter-spacing:1px;'+(u?'background:#333;color:#aaa;text-decoration:line-through':'background:#ff8500;color:#000')+'">'+c+(u?' (used)':'')+'</span>';}).join('');};
+    draw({});
+    (async()=>{
+      try{
+        const base='https://www.gstatic.com/firebasejs/10.12.2/';
+        const {initializeApp}=await import(base+'firebase-app.js');
+        const {getFirestore,collection,onSnapshot}=await import(base+'firebase-firestore.js');
+        const app=initializeApp({apiKey:"AIzaSyBeqTNSEAczlCYlwfkLrgnuuuIx62oVEV4",authDomain:"foodhub-8f5c4.firebaseapp.com",projectId:"foodhub-8f5c4",storageBucket:"foodhub-8f5c4.firebasestorage.app",messagingSenderId:"582858984190",appId:"1:582858984190:web:a2dc14a8c601ef509cf3af"},'offer');
+        onSnapshot(collection(getFirestore(app),'coupons'),snap=>{const u={};snap.docs.forEach(d=>{if(d.data().used)u[d.id]=true;});draw(u);},()=>{});
+      }catch(e){}
+    })();
+  }
   FH.badge();
 });
 })();
