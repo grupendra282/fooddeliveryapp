@@ -7,7 +7,13 @@
 <h1>Your <span>Cart</span></h1>
 <div id="items"></div>
 <div id="checkout">
+<div class="card row muted" id="disc" style="display:none"><span>Coupon discount (30%)</span><span id="discAmt"></span></div>
 <div class="card row"><strong>Total</strong><span class="price" id="total">₹0</span></div>
+<div class="card">
+<label for="cc" style="margin-top:0">Coupon code (optional, orders of ₹1000 or more)</label>
+<div class="row"><input id="cc" autocomplete="off" style="text-transform:uppercase"><button id="apply" class="ghost" style="white-space:nowrap">Apply</button></div>
+<div id="cmsg" role="status" style="margin-top:8px;font-size:14px"></div>
+</div>
 <div class="card">
 <h2 style="margin-bottom:6px">Delivery details</h2>
 <label for="n">Name</label><input id="n" autocomplete="name">
@@ -21,7 +27,7 @@
 <script src="cart.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, addDoc, serverTimestamp, onSnapshot, query, orderBy, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, addDoc, serverTimestamp, onSnapshot, query, orderBy, getDocs, deleteDoc, doc, getDoc, setDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app = initializeApp({
   apiKey: "AIzaSyBeqTNSEAczlCYlwfkLrgnuuuIx62oVEV4",
   authDomain: "foodhub-8f5c4.firebaseapp.com",
@@ -32,12 +38,22 @@ const app = initializeApp({
 });
 const db = getFirestore(app);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let applied=null;
+const subtotal=()=>FH.getCart().reduce((a,i)=>a+i.price*i.qty,0);
+function updateTotals(){
+  const sub=subtotal();
+  if(applied&&sub<1000){applied=null;const m=document.getElementById('cmsg');m.style.color='#ff6b6b';m.textContent='Coupon removed: it works only on orders of ₹1000 or more.';}
+  const disc=applied?Math.round(sub*0.3):0;
+  document.getElementById('disc').style.display=applied?'flex':'none';
+  document.getElementById('discAmt').textContent='-₹'+disc;
+  document.getElementById('total').textContent='₹'+(sub-disc);
+}
 function render(){
   const c=FH.getCart(),box=document.getElementById('items');
   document.getElementById('checkout').style.display=c.length?'block':'none';
   if(!c.length){box.innerHTML='<div class="card muted">Your cart is empty. <a href="index.html" style="color:#ff8500">Go to menu</a></div>';return;}
   box.innerHTML=c.map((i,x)=>'<div class="card row"><div><strong>'+esc(i.name)+'</strong><div class="price">₹'+i.price+'</div></div><div class="row"><button class="sm ghost" data-d="'+x+'" aria-label="Decrease">-</button><span>'+i.qty+'</span><button class="sm" data-u="'+x+'" aria-label="Increase">+</button></div></div>').join('');
-  document.getElementById('total').textContent='₹'+c.reduce((a,i)=>a+i.price*i.qty,0);
+  updateTotals();
 }
 document.getElementById('items').onclick=e=>{
   const c=FH.getCart(),d=e.target.dataset.d,u=e.target.dataset.u;
@@ -51,17 +67,39 @@ document.getElementById('place').onclick=async()=>{
   if(!n||!a){err.textContent='Please enter your name and address.';return;}
   if(!/^[0-9]{10}$/.test(p)){err.textContent='Please enter a 10-digit phone number.';return;}
   const c=FH.getCart();if(!c.length)return;
-  const order={orderId:'FH'+Date.now().toString().slice(-6),name:n,phone:p,address:a,items:c,total:c.reduce((s,i)=>s+i.price*i.qty,0),time:new Date().toLocaleString(),createdAt:serverTimestamp()};
+  const sub=subtotal(),disc=applied?Math.round(sub*0.3):0;
+  const order={orderId:'FH'+Date.now().toString().slice(-6),name:n,phone:p,address:a,items:c,subtotal:sub,discount:disc,coupon:applied||'',total:sub-disc,time:new Date().toLocaleString(),createdAt:serverTimestamp()};
   btn.disabled=true;btn.textContent='Placing order...';
   try{
-    await addDoc(collection(db,'orders'),order);
+    if(applied){
+      await runTransaction(db,async tx=>{
+        const ref=doc(db,'coupons',applied),s=await tx.get(ref);
+        if(!s.exists()||s.data().used)throw new Error('coupon-used');
+        tx.update(ref,{used:true,usedBy:order.orderId});
+        tx.set(doc(collection(db,'orders')),order);
+      });
+    }else{await addDoc(collection(db,'orders'),order);}
   }catch(e){
+    if(e.message==='coupon-used'){applied=null;document.getElementById('cmsg').textContent='';updateTotals();err.textContent='Sorry, this coupon was just used by someone else. The total is updated, please place the order again.';btn.disabled=false;btn.textContent='Place Order';return;}
     err.textContent='Could not place the order. Please try again.';btn.disabled=false;btn.textContent='Place Order';return;
   }
   FH.saveCart([]);FH.badge();
   document.getElementById('items').innerHTML='';document.getElementById('checkout').style.display='none';
   const d=document.getElementById('done');d.style.display='block';
-  d.innerHTML='<h2 style="color:#ff8500">Order placed!</h2><p style="margin-top:8px">Order ID: <strong>'+esc(order.orderId)+'</strong></p><p class="muted" style="margin-top:6px">Total ₹'+order.total+'. The restaurant has received your order.</p><p style="margin-top:14px"><a href="index.html" style="color:#ff8500">Back to home</a></p>';
+  d.innerHTML='<h2 style="color:#ff8500">Order placed!</h2><p style="margin-top:8px">Order ID: <strong>'+esc(order.orderId)+'</strong></p><p class="muted" style="margin-top:6px">Total ₹'+order.total+(order.coupon?' (30% coupon applied)':'')+'. The restaurant has received your order.</p><p style="margin-top:14px"><a href="index.html" style="color:#ff8500">Back to home</a></p>';
+};
+document.getElementById('apply').onclick=async()=>{
+  const msg=document.getElementById('cmsg'),code=document.getElementById('cc').value.trim().toUpperCase();
+  msg.style.color='#ff6b6b';
+  if(!code){msg.textContent='Enter a coupon code.';return;}
+  if(subtotal()<1000){msg.textContent='Coupons work only on orders of ₹1000 or more.';return;}
+  try{
+    const s=await getDoc(doc(db,'coupons',code));
+    if(!s.exists()){applied=null;msg.textContent='Invalid coupon code.';}
+    else if(s.data().used){applied=null;msg.textContent='This coupon has already been used.';}
+    else{applied=code;msg.style.color='#6bdc6b';msg.textContent='Coupon applied: 30% off!';}
+  }catch(e){msg.textContent='Could not check the coupon. Please try again.';}
+  updateTotals();
 };
 render();
 </script></body></html>

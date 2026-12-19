@@ -5,11 +5,12 @@
 <header><div class="logo">FOODHUB</div><nav><a href="index.html">Home</a><a href="cart.html">Cart</a></nav></header>
 <main>
 <div class="row"><h1>Owner <span>Orders</span></h1><button class="ghost" id="clr">Clear all</button></div>
+<div class="card"><div class="row"><strong>Coupons (30% off, orders of ₹1000+)</strong><span><button class="sm ghost" id="cmk">Create</button> <button class="sm ghost" id="crs">Reset</button></span></div><div id="clist" class="muted" style="margin-top:8px">Loading...</div></div>
 <div id="list"><div class="card muted">Loading orders...</div></div>
 </main>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, addDoc, serverTimestamp, onSnapshot, query, orderBy, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, addDoc, serverTimestamp, onSnapshot, query, orderBy, getDocs, deleteDoc, doc, getDoc, setDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app = initializeApp({
   apiKey: "AIzaSyBeqTNSEAczlCYlwfkLrgnuuuIx62oVEV4",
   authDomain: "foodhub-8f5c4.firebaseapp.com",
@@ -22,7 +23,7 @@ const db = getFirestore(app);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const list=document.getElementById('list');
 function show(o){
-  list.innerHTML=o.length?o.map(x=>'<div class="card"><div class="row"><strong>#'+esc(x.orderId)+'</strong><span class="muted">'+esc(x.time)+'</span></div><p style="margin-top:8px">'+esc(x.name)+' · '+esc(x.phone)+'</p><p class="muted">'+esc(x.address)+'</p><p style="margin-top:8px">'+x.items.map(i=>esc(i.name)+' x '+i.qty).join(', ')+'</p><p class="price" style="margin-top:8px">Total ₹'+x.total+'</p></div>').join(''):'<div class="card muted">No orders yet.</div>';
+  list.innerHTML=o.length?o.map(x=>'<div class="card"><div class="row"><strong>#'+esc(x.orderId)+'</strong><span class="muted">'+esc(x.time)+'</span></div><p style="margin-top:8px">'+esc(x.name)+' · '+esc(x.phone)+'</p><p class="muted">'+esc(x.address)+'</p><p style="margin-top:8px">'+x.items.map(i=>esc(i.name)+' x '+i.qty).join(', ')+'</p><p class="price" style="margin-top:8px">Total ₹'+x.total+(x.coupon?' <span class="muted">(coupon '+esc(x.coupon)+', -₹'+x.discount+')</span>':'')+'</p></div>').join(''):'<div class="card muted">No orders yet.</div>';
 }
 onSnapshot(query(collection(db,'orders'),orderBy('createdAt','desc')),snap=>show(snap.docs.map(d=>d.data())),()=>{list.innerHTML='<div class="card muted">Could not load orders.</div>';});
 const clr=document.getElementById('clr');
@@ -31,5 +32,17 @@ clr.onclick=async()=>{
   clr.disabled=true;
   try{const s=await getDocs(collection(db,'orders'));await Promise.all(s.docs.map(d=>deleteDoc(d.ref)));}catch(e){}
   clr.disabled=false;clr.textContent='Clear all';delete clr.dataset.sure;
+};
+const CODES=['FOOD30A','FOOD30B'];
+onSnapshot(collection(db,'coupons'),snap=>{
+  const m={};snap.docs.forEach(d=>m[d.id]=d.data());
+  document.getElementById('clist').innerHTML=CODES.map(c=>esc(c)+': '+(m[c]?(m[c].used?'used (order '+esc(m[c].usedBy||'')+')':'available'):'not created')).join('<br>');
+},()=>{});
+document.getElementById('cmk').onclick=async()=>{for(const c of CODES){const r=doc(db,'coupons',c);if(!(await getDoc(r)).exists())await setDoc(r,{used:false});}};
+const crs=document.getElementById('crs');
+crs.onclick=async()=>{
+  if(!crs.dataset.sure){crs.dataset.sure=1;crs.textContent='Confirm?';return;}
+  for(const c of CODES)await setDoc(doc(db,'coupons',c),{used:false});
+  crs.textContent='Reset';delete crs.dataset.sure;
 };
 </script></body></html>
